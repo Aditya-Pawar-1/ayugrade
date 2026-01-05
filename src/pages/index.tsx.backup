@@ -1,0 +1,909 @@
+import { Geist } from "next/font/google";
+import { Navbar } from "@/components/navbar";
+import { SiReact, SiNextdotjs, SiTailwindcss, SiTypescript, SiNodedotjs, SiMongodb, SiPostgresql, SiDocker, SiAmazon, SiGoogle, SiFigma } from "react-icons/si";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+export default function Home() {
+  const heroRef = useRef(null);
+  const statsRef = useRef(null);
+  const howItWorksRef = useRef(null);
+  const featuresRef = useRef(null);
+  const partnersRef = useRef(null);
+  const testimonialsRef = useRef(null);
+  const platformRef = useRef(null);
+  const pricingRef = useRef(null);
+  const faqRef = useRef(null);
+  const blogRef = useRef(null);
+  const ctaRef = useRef(null);
+
+  useEffect(() => {
+    // Set default GSAP settings for smoother animations
+    gsap.defaults({
+      ease: "power2.out",
+      duration: 0.6,
+    });
+
+    // Hero Section - Simple fade in
+    gsap.from(".hero-title", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.2,
+    });
+
+    gsap.from(".hero-subtitle", {
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      delay: 0.4,
+    });
+
+    gsap.from(".hero-badge", {
+      opacity: 0,
+      duration: 0.5,
+      delay: 0.6,
+    });
+
+    gsap.from(".hero-card", {
+      y: 20,
+      opacity: 0,
+      stagger: 0.05,
+      delay: 0.7,
+    });
+
+    // Stats Counter Animation - Simplified
+    const animateCounter = (element: HTMLElement) => {
+      const target = parseInt(element.getAttribute("data-target") || "0");
+      const suffix = element.getAttribute("data-suffix") || "";
+
+      let current = 0;
+      const increment = target / 60; // 60 frames for smooth animation
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          element.textContent = Math.floor(current).toLocaleString() + suffix;
+          requestAnimationFrame(updateCounter);
+        } else {
+          element.textContent = target.toLocaleString() + suffix;
+        }
+      };
+
+      ScrollTrigger.create({
+        trigger: element,
+        start: "top 85%",
+        once: true,
+        onEnter: () => updateCounter(),
+      });
+    };
+
+    // Initialize counters after a short delay
+    const initCounters = setTimeout(() => {
+      document.querySelectorAll(".stat-counter").forEach((counter) => {
+        animateCounter(counter as HTMLElement);
+      });
+    }, 100);
+
+    // Simple scroll animations for sections
+    const createScrollAnimation = (selector: string, trigger: any) => {
+      gsap.from(selector, {
+        y: 30,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger,
+          start: "top 85%",
+          once: true,
+        },
+        onComplete: () => {
+          // Remove will-change after animation for better performance
+          document.querySelectorAll(selector).forEach(el => {
+            el.classList.add('animated');
+          });
+        },
+      });
+    };
+
+    // Apply animations to all sections
+    createScrollAnimation(".stats-section", statsRef.current);
+    createScrollAnimation(".step-item", howItWorksRef.current);
+    createScrollAnimation(".feature-card", featuresRef.current);
+    createScrollAnimation(".testimonial-card", testimonialsRef.current);
+    createScrollAnimation(".platform-card", platformRef.current);
+    createScrollAnimation(".pricing-card", pricingRef.current);
+    createScrollAnimation(".faq-item", faqRef.current);
+    createScrollAnimation(".blog-card", blogRef.current);
+
+    // Section titles
+    gsap.utils.toArray(".section-title").forEach((title: any) => {
+      gsap.from(title, {
+        y: 20,
+        opacity: 0,
+        duration: 0.5,
+        scrollTrigger: {
+          trigger: title,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    });
+
+    // CTA Section
+    gsap.from(".cta-content", {
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      scrollTrigger: {
+        trigger: ctaRef.current,
+        start: "top 85%",
+        once: true,
+      },
+    });
+
+    // Cleanup
+    return () => {
+      clearTimeout(initCounters);
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+  }, []);
+
+  return (
+    <div className={`${geistSans.variable} min-h-screen bg-background font-sans`}>
+      <Navbar />
+
+      <main className="container mx-auto max-w-7xl px-4 py-12">
+        {/* Hero Section */}
+        <div ref={heroRef} className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+          {/* Left Column - Main Content */}
+          <div className="flex flex-col justify-center space-y-8">
+            <div>
+              <h1 className="hero-title mb-4 text-5xl font-bold tracking-tight lg:text-6xl">
+                <span className="text-[#5B4CCC]">Unlock</span> Your Career
+              </h1>
+              <p className="hero-subtitle text-lg text-muted-foreground">
+                Explore opportunities from across the globe to grow, showcase skills, gain CV points & get hired by your dream company.
+              </p>
+            </div>
+
+            {/* User Testimonial */}
+            <div className="hero-badge flex w-max items-center gap-3 rounded-4xl bg-linear-to-r from-purple-100 to-purple-50 px-5 py-4">
+              <p className="text-base font-semibold">Just Went Ayur Grade Pro!</p>
+            </div>
+          </div>
+
+          {/* Right Column - Category Cards */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Internships */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-teal-300 to-teal-200 p-3  transition-transform hover:scale-105">
+              <div className="mb-4">
+                <h3 className="mb-0.5 text-lg font-bold text-gray-800">Internships</h3>
+                <p className="text-xs leading-tight text-gray-700">Gain</p>
+                <p className="text-xs leading-tight text-gray-700">Practical</p>
+                <p className="text-xs leading-tight text-gray-700">Experience</p>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">📱</div>
+              </div>
+            </div>
+
+            {/* Mentorships */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-orange-300 to-orange-200 p-3  transition-transform hover:scale-105">
+              <div className="mb-4">
+                <h3 className="mb-0.5 text-lg font-bold text-gray-800">Mentorships</h3>
+                <p className="text-xs leading-tight text-gray-700">Guidance</p>
+                <p className="text-xs leading-tight text-gray-700">From Top Mentors</p>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">👨‍💼</div>
+              </div>
+            </div>
+
+            {/* Jobs */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-blue-300 to-blue-200 p-3 transition-transform hover:scale-105">
+              <div className="mb-4">
+                <h3 className="mb-0.5 text-lg font-bold text-gray-800">Jobs</h3>
+                <p className="text-xs leading-tight text-gray-700">Explore</p>
+                <p className="text-xs leading-tight text-gray-700">Diverse Careers</p>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">💼</div>
+              </div>
+            </div>
+
+            {/* Practice */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-purple-300 to-purple-200 p-3 transition-transform hover:scale-105">
+              <div className="mb-4">
+                <h3 className="mb-0.5 text-lg font-bold text-gray-800">Practice</h3>
+                <p className="text-xs leading-tight text-gray-700">Refine</p>
+                <p className="text-xs leading-tight text-gray-700">Skills Daily</p>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">💻</div>
+              </div>
+            </div>
+
+            {/* Competitions */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-yellow-300 to-yellow-200 p-3 transition-transform hover:scale-105">
+              <div className="mb-4">
+                <h3 className="mb-0.5 text-lg font-bold text-gray-800">Competitions</h3>
+                <p className="text-xs leading-tight text-gray-700">Battle</p>
+                <p className="text-xs leading-tight text-gray-700">For Excellence</p>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">🏆</div>
+              </div>
+            </div>
+
+            {/* More */}
+            <div className="hero-card group cursor-pointer overflow-hidden rounded-2xl bg-linear-to-br from-pink-300 to-pink-200 p-3 transition-transform hover:scale-105">
+              <div className="mb-4 flex items-center gap-1.5">
+                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
+                </svg>
+                <h3 className="text-lg font-bold text-gray-800">More</h3>
+              </div>
+              <div className="flex justify-end">
+                <div className="text-3xl">🎯</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Who's using Ayur Grade Section */}
+        <section className="mt-20">
+          <h2 className="mb-8 text-2xl">Who&apos;s using Ayur Grade?</h2>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {/* Students and Professionals */}
+            <div className="group cursor-pointer overflow-hidden rounded-xl border-[0.5px] border-gray-300 bg-card p-4 transition-all hover:shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex-1">
+                  <h3 className="mb-1 text-lg leading-tight">Students and Professionals</h3>
+                  <p className="text-xs leading-snug text-muted-foreground">
+                    <span className="text-foreground">Unlock Your Potential:</span> Compete, Build Resume, Grow and get Hired!
+                  </p>
+                </div>
+                <div className="h-20 w-30 shrink-0 overflow-hidden rounded-xl bg-blue-200">
+                  <div className="flex h-full w-full items-center justify-center text-4xl">
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Companies and Recruiters */}
+            <div className="group cursor-pointer overflow-hidden rounded-xl border-[0.5px] border-gray-300 bg-card p-4 transition-all hover:shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex-1">
+                  <h3 className="mb-1 text-lg leading-tight">Companies and Recruiters</h3>
+                  <p className="text-xs leading-snug text-muted-foreground">
+                    <span className="text-foreground">Discover Right Talent:</span> Hire, Engage, and Brand Like Never Before!
+                  </p>
+                </div>
+                <div className="h-20 w-30 shrink-0 overflow-hidden rounded-xl bg-purple-200">
+                  <div className="flex h-full w-full items-center justify-center text-4xl">
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Colleges */}
+            <div className="group cursor-pointer overflow-hidden rounded-xl border-[0.5px] border-gray-300 bg-card p-4 transition-all hover:shadow-lg">
+              <div className="flex items-center gap-3">
+                <div className="flex-1">
+                  <h3 className="mb-1 text-lg leading-tight">Colleges</h3>
+                  <p className="text-xs leading-snug text-muted-foreground">
+                    <span className="text-foreground">Bridge Academia and Industry:</span> Empower Students with Real-World Opportunities!
+                  </p>
+                </div>
+                <div className="h-20 w-30 shrink-0 overflow-hidden rounded-xl bg-yellow-200">
+                  <div className="flex h-full w-full items-center justify-center text-4xl">
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section ref={faqRef} className="mt-32">
+          <div className="stats-section rounded-3xl bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-12">
+            <h2 className="section-title mb-4 text-center text-3xl font-bold">Trusted by Thousands Across India</h2>
+            <p className="mb-12 text-center text-muted-foreground">Join the growing community of successful professionals</p>
+
+            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+              <div className="text-center">
+                <div className="stat-counter mb-2 text-5xl font-bold text-[#5B4CCC]" data-target="50000" data-suffix="K+">0</div>
+                <p className="text-sm text-muted-foreground">Active Students</p>
+              </div>
+              <div className="text-center">
+                <div className="stat-counter mb-2 text-5xl font-bold text-[#5B4CCC]" data-target="2500" data-suffix="+">0</div>
+                <p className="text-sm text-muted-foreground">Partner Companies</p>
+              </div>
+              <div className="text-center">
+                <div className="stat-counter mb-2 text-5xl font-bold text-[#5B4CCC]" data-target="15000" data-suffix="K+">0</div>
+                <p className="text-sm text-muted-foreground">Successful Placements</p>
+              </div>
+              <div className="text-center">
+                <div className="stat-counter mb-2 text-5xl font-bold text-[#5B4CCC]" data-target="98" data-suffix="%">0</div>
+                <p className="text-sm text-muted-foreground">Satisfaction Rate</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works Section */}
+        <section ref={howItWorksRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">How Ayur Grade Works</h2>
+          <p className="mb-16 text-center text-muted-foreground">Your journey to success in three simple steps</p>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {/* Step 1 */}
+            <div className="step-item relative">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 text-2xl font-bold text-white shadow-lg">
+                1
+              </div>
+              <h3 className="mb-3 text-xl font-bold">Create Your Profile</h3>
+              <p className="text-muted-foreground">
+                Sign up and build your professional profile showcasing your skills, education, and achievements. Our AI helps optimize your profile for better visibility.
+              </p>
+              {/* Connecting Line */}
+              <div className="timeline-line absolute right-0 top-8 hidden h-0.5 w-full origin-left translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 md:block" />
+            </div>
+
+            {/* Step 2 */}
+            <div className="step-item relative">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 text-2xl font-bold text-white shadow-lg">
+                2
+              </div>
+              <h3 className="mb-3 text-xl font-bold">Explore & Apply</h3>
+              <p className="text-muted-foreground">
+                Browse through thousands of opportunities including internships, jobs, mentorships, and competitions. Apply with one click using your profile.
+              </p>
+              {/* Connecting Line */}
+              <div className="timeline-line absolute right-0 top-8 hidden h-0.5 w-full origin-left translate-x-1/2 bg-gradient-to-r from-purple-500 to-pink-500 md:block" />
+            </div>
+
+            {/* Step 3 */}
+            <div className="step-item relative">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 text-2xl font-bold text-white shadow-lg">
+                3
+              </div>
+              <h3 className="mb-3 text-xl font-bold">Get Hired & Grow</h3>
+              <p className="text-muted-foreground">
+                Connect with top recruiters, ace your interviews with our prep tools, and land your dream opportunity. Continue growing with ongoing learning resources.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section ref={featuresRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">Everything You Need to Succeed</h2>
+          <p className="mb-16 text-center text-muted-foreground">Powerful features designed to accelerate your career growth</p>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Feature 1 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-2xl">
+                🎯
+              </div>
+              <h3 className="mb-2 text-lg font-bold">AI-Powered Matching</h3>
+              <p className="text-sm text-muted-foreground">
+                Our intelligent algorithm matches you with opportunities that align with your skills, interests, and career goals.
+              </p>
+            </div>
+
+            {/* Feature 2 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-2xl">
+                📄
+              </div>
+              <h3 className="mb-2 text-lg font-bold">Resume Builder</h3>
+              <p className="text-sm text-muted-foreground">
+                Create professional, ATS-friendly resumes with our easy-to-use builder. Choose from multiple templates and get expert tips.
+              </p>
+            </div>
+
+            {/* Feature 3 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-pink-100 text-2xl">
+                ✅
+              </div>
+              <h3 className="mb-2 text-lg font-bold">Skill Assessment</h3>
+              <p className="text-sm text-muted-foreground">
+                Take industry-standard tests to validate your skills. Earn certificates that boost your profile credibility.
+              </p>
+            </div>
+
+            {/* Feature 4 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-2xl">
+                🎤
+              </div>
+              <h3 className="mb-2 text-lg font-bold">Interview Preparation</h3>
+              <p className="text-sm text-muted-foreground">
+                Practice with AI-powered mock interviews, get feedback on your answers, and access company-specific interview guides.
+              </p>
+            </div>
+
+            {/* Feature 5 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-100 text-2xl">
+                🎓
+              </div>
+              <h3 className="mb-2 text-lg font-bold">Learning Resources</h3>
+              <p className="text-sm text-muted-foreground">
+                Access curated courses, tutorials, and career guides. Stay updated with industry trends and in-demand skills.
+              </p>
+            </div>
+
+            {/* Feature 6 */}
+            <div className="feature-card group rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-xl">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl">
+                🏅
+              </div>
+              <h3 className="mb-2 text-lg font-bold">Verified Certificates</h3>
+              <p className="text-sm text-muted-foreground">
+                Earn blockchain-verified certificates for your achievements. Share them on LinkedIn and showcase your accomplishments.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Partners Section */}
+        <section ref={partnersRef} className="mt-32">
+          <h2 className="partners-title section-title mb-4 text-center text-3xl font-bold">Trusted by Leading Companies</h2>
+          <p className="mb-16 text-center text-muted-foreground">Join top companies hiring talent through Ayur Grade</p>
+
+          <div className="relative overflow-hidden">
+            <div className="flex animate-loop-scroll gap-16">
+              {/* First set of company logos */}
+              <div className="flex shrink-0 items-center gap-16">
+                <SiGoogle className="h-16 w-16 text-gray-400 transition-all hover:text-[#4285F4]" />
+                <SiAmazon className="h-16 w-16 text-gray-400 transition-all hover:text-[#FF9900]" />
+                <SiMongodb className="h-16 w-16 text-gray-400 transition-all hover:text-[#47A248]" />
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#5B4CCC]">Microsoft</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#FF5733]">Netflix</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#1877F2]">Meta</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#00A4EF]">IBM</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#00B8D4]">Infosys</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#5B4CCC]">TCS</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#FF6F00]">Wipro</span>
+                </div>
+              </div>
+
+              {/* Duplicate set for seamless loop */}
+              <div className="flex shrink-0 items-center gap-16">
+                <SiGoogle className="h-16 w-16 text-gray-400 transition-all hover:text-[#4285F4]" />
+                <SiAmazon className="h-16 w-16 text-gray-400 transition-all hover:text-[#FF9900]" />
+                <SiMongodb className="h-16 w-16 text-gray-400 transition-all hover:text-[#47A248]" />
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#5B4CCC]">Microsoft</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#FF5733]">Netflix</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#1877F2]">Meta</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#00A4EF]">IBM</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#00B8D4]">Infosys</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#5B4CCC]">TCS</span>
+                </div>
+                <div className="flex h-16 items-center justify-center">
+                  <span className="text-2xl font-bold text-gray-400 transition-all hover:text-[#FF6F00]">Wipro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section ref={testimonialsRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">Success Stories</h2>
+          <p className="mb-16 text-center text-muted-foreground">Hear from students who landed their dream opportunities</p>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* Testimonial 1 */}
+            <div className="testimonial-card rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <div className="mb-4 flex items-center gap-1 text-yellow-500">
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+              </div>
+              <p className="mb-4 text-sm italic text-muted-foreground">
+                "Ayur Grade helped me land an internship at Google! The AI matching feature recommended perfect opportunities that matched my skills. The interview prep tools were a game-changer."
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-500 text-lg font-bold text-white">
+                  PK
+                </div>
+                <div>
+                  <p className="font-semibold">Priya Kapoor</p>
+                  <p className="text-xs text-muted-foreground">Software Engineering Intern at Google</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Testimonial 2 */}
+            <div className="testimonial-card rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <div className="mb-4 flex items-center gap-1 text-yellow-500">
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+              </div>
+              <p className="mb-4 text-sm italic text-muted-foreground">
+                "The mentorship program on Ayur Grade connected me with industry experts. Within 3 months, I upskilled and got placed at Amazon. Highly recommended!"
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-lg font-bold text-white">
+                  RS
+                </div>
+                <div>
+                  <p className="font-semibold">Rahul Sharma</p>
+                  <p className="text-xs text-muted-foreground">Product Manager at Amazon</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Testimonial 3 */}
+            <div className="testimonial-card rounded-2xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <div className="mb-4 flex items-center gap-1 text-yellow-500">
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+                <span>⭐</span>
+              </div>
+              <p className="mb-4 text-sm italic text-muted-foreground">
+                "As a fresher, Ayur Grade's resume builder and skill assessments helped me stand out. Got 5 interview calls in my first week and landed my dream job!"
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-orange-500 text-lg font-bold text-white">
+                  AM
+                </div>
+                <div>
+                  <p className="font-semibold">Ananya Malhotra</p>
+                  <p className="text-xs text-muted-foreground">Data Analyst at Microsoft</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Platform Preview Section */}
+        <section ref={platformRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">Experience Ayur Grade Platform</h2>
+          <p className="mb-16 text-center text-muted-foreground">Intuitive interface designed for your success</p>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {/* Dashboard Preview */}
+            <div className="platform-card group overflow-hidden rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-blue-50 to-purple-50 p-8 transition-all hover:shadow-2xl">
+              <div className="mb-4 flex items-center gap-2">
+                <div className="h-3 w-3 rounded-full bg-red-400"></div>
+                <div className="h-3 w-3 rounded-full bg-yellow-400"></div>
+                <div className="h-3 w-3 rounded-full bg-green-400"></div>
+              </div>
+              <div className="rounded-lg bg-white p-6 shadow-lg">
+                <h3 className="mb-2 text-xl font-bold">Your Dashboard</h3>
+                <p className="mb-4 text-sm text-muted-foreground">Track applications, upcoming interviews, and personalized recommendations</p>
+                <div className="space-y-2">
+                  <div className="h-4 w-3/4 rounded bg-gradient-to-r from-blue-200 to-purple-200"></div>
+                  <div className="h-4 w-full rounded bg-gradient-to-r from-purple-200 to-pink-200"></div>
+                  <div className="h-4 w-2/3 rounded bg-gradient-to-r from-pink-200 to-orange-200"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Opportunities Preview */}
+            <div className="platform-card group overflow-hidden rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-purple-50 to-pink-50 p-8 transition-all hover:shadow-2xl">
+              <div className="mb-4 flex items-center gap-2">
+                <div className="h-3 w-3 rounded-full bg-red-400"></div>
+                <div className="h-3 w-3 rounded-full bg-yellow-400"></div>
+                <div className="h-3 w-3 rounded-full bg-green-400"></div>
+              </div>
+              <div className="rounded-lg bg-white p-6 shadow-lg">
+                <h3 className="mb-2 text-xl font-bold">Opportunities</h3>
+                <p className="mb-4 text-sm text-muted-foreground">Discover thousands of jobs, internships, and competitions</p>
+                <div className="space-y-2">
+                  <div className="h-4 w-full rounded bg-gradient-to-r from-green-200 to-blue-200"></div>
+                  <div className="h-4 w-5/6 rounded bg-gradient-to-r from-blue-200 to-purple-200"></div>
+                  <div className="h-4 w-4/5 rounded bg-gradient-to-r from-purple-200 to-pink-200"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section ref={pricingRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">Choose Your Plan</h2>
+          <p className="mb-16 text-center text-muted-foreground">Flexible pricing for every career stage</p>
+
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
+            {/* Free Plan */}
+            <div className="pricing-card rounded-2xl border-2 border-gray-200 bg-card p-8 transition-all hover:shadow-xl">
+              <div className="mb-6">
+                <h3 className="mb-2 text-2xl font-bold">Free</h3>
+                <p className="text-muted-foreground">Perfect for getting started</p>
+              </div>
+              <div className="mb-6">
+                <span className="text-5xl font-bold">₹0</span>
+                <span className="text-muted-foreground">/month</span>
+              </div>
+              <ul className="mb-8 space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Access to 1,000+ opportunities</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Basic resume builder</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">5 skill assessments/month</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Community support</span>
+                </li>
+                <li className="flex items-center gap-2 opacity-50">
+                  <span className="text-gray-400">✗</span>
+                  <span className="text-sm">Priority job matching</span>
+                </li>
+                <li className="flex items-center gap-2 opacity-50">
+                  <span className="text-gray-400">✗</span>
+                  <span className="text-sm">Verified certificates</span>
+                </li>
+              </ul>
+              <button className="w-full rounded-xl border-2 border-gray-300 bg-white py-3 font-semibold text-foreground transition-all hover:bg-gray-50">
+                Get Started
+              </button>
+            </div>
+
+            {/* Pro Plan */}
+            <div className="pricing-card relative overflow-hidden rounded-2xl border-2 border-[#5B4CCC] bg-gradient-to-br from-blue-50 to-purple-50 p-8 shadow-xl transition-all hover:shadow-2xl">
+              <div className="absolute right-4 top-4 rounded-full bg-[#5B4CCC] px-3 py-1 text-xs font-semibold text-white">
+                POPULAR
+              </div>
+              <div className="mb-6">
+                <h3 className="mb-2 text-2xl font-bold">Pro</h3>
+                <p className="text-muted-foreground">For serious job seekers</p>
+              </div>
+              <div className="mb-6">
+                <span className="text-5xl font-bold">₹499</span>
+                <span className="text-muted-foreground">/month</span>
+              </div>
+              <ul className="mb-8 space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Unlimited opportunities</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Advanced resume builder with ATS optimization</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Unlimited skill assessments</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">AI-powered job matching</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Verified certificates</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span className="text-sm">Priority support & 1-on-1 mentorship</span>
+                </li>
+              </ul>
+              <button className="w-full rounded-xl bg-[#5B4CCC] py-3 font-semibold text-white transition-all hover:bg-[#4a3db3]">
+                Upgrade to Pro
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section ref={faqRef} className="mt-32">
+          <h2 className="section-title mb-4 text-center text-3xl font-bold">Frequently Asked Questions</h2>
+          <p className="mb-16 text-center text-muted-foreground">Everything you need to know about Ayur Grade</p>
+
+          <div className="mx-auto max-w-3xl space-y-4">
+            {/* FAQ 1 */}
+            <details className="faq-item group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>What is Ayur Grade?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Ayur Grade is India's leading career platform connecting students and professionals with internships, jobs, mentorships, and competitions. We help you build your career through AI-powered matching, skill assessments, and comprehensive career tools.
+              </p>
+            </details>
+
+            {/* FAQ 2 */}
+            <details className="group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>Is Ayur Grade free to use?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Yes! Ayur Grade offers a free plan with access to thousands of opportunities, basic resume builder, and skill assessments. Our Pro plan (₹499/month) unlocks advanced features like AI matching, unlimited assessments, and verified certificates.
+              </p>
+            </details>
+
+            {/* FAQ 3 */}
+            <details className="group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>How does the AI job matching work?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Our AI analyzes your profile, skills, interests, and career goals to recommend the most relevant opportunities. It learns from your interactions and continuously improves recommendations to match you with positions where you're most likely to succeed.
+              </p>
+            </details>
+
+            {/* FAQ 4 */}
+            <details className="group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>Are the certificates recognized by employers?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Yes! All certificates from Ayur Grade are blockchain-verified and widely recognized by top companies across India. They validate your skills and achievements, adding credibility to your profile and resume.
+              </p>
+            </details>
+
+            {/* FAQ 5 */}
+            <details className="group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>Can I cancel my Pro subscription anytime?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Absolutely! You can cancel your Pro subscription at any time. You'll continue to have access to Pro features until the end of your billing period, after which you'll automatically switch to the free plan.
+              </p>
+            </details>
+
+            {/* FAQ 6 */}
+            <details className="group rounded-xl border border-gray-200 bg-card p-6 transition-all hover:shadow-lg">
+              <summary className="flex cursor-pointer items-center justify-between font-semibold">
+                <span>How do I get started?</span>
+                <span className="text-2xl transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Simply sign up with your email, complete your profile with your skills and education, and start browsing opportunities. Our AI will immediately begin recommending matches based on your profile. You can apply to opportunities with just one click!
+              </p>
+            </details>
+          </div>
+        </section>
+
+        {/* Blog/Resources Section */}
+        <section ref={blogRef} className="mt-32">
+          <h2 className="mb-4 text-center text-3xl font-bold">Latest Career Resources</h2>
+          <p className="mb-16 text-center text-muted-foreground">Stay updated with expert tips and industry insights</p>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* Blog Post 1 */}
+            <div className="group cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-card transition-all hover:shadow-xl">
+              <div className="h-48 bg-gradient-to-br from-blue-400 to-purple-500"></div>
+              <div className="p-6">
+                <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>📅 Dec 10, 2024</span>
+                  <span>•</span>
+                  <span>5 min read</span>
+                </div>
+                <h3 className="mb-2 text-lg font-bold group-hover:text-[#5B4CCC]">
+                  Top 10 Skills Employers Look for in 2025
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Discover the most in-demand skills for this year and how to acquire them on Ayur Grade platform.
+                </p>
+              </div>
+            </div>
+
+            {/* Blog Post 2 */}
+            <div className="blog-card group cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-card transition-all hover:shadow-xl">
+              <div className="h-48 bg-gradient-to-br from-purple-400 to-pink-500"></div>
+              <div className="p-6">
+                <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>📅 Dec 8, 2024</span>
+                  <span>•</span>
+                  <span>7 min read</span>
+                </div>
+                <h3 className="mb-2 text-lg font-bold group-hover:text-[#5B4CCC]">
+                  How to Ace Your Virtual Interview
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Essential tips and best practices for impressing recruiters in remote interviews.
+                </p>
+              </div>
+            </div>
+
+            {/* Blog Post 3 */}
+            <div className="blog-card group cursor-pointer overflow-hidden rounded-2xl border border-gray-200 bg-card transition-all hover:shadow-xl">
+              <div className="h-48 bg-gradient-to-br from-pink-400 to-orange-500"></div>
+              <div className="p-6">
+                <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>📅 Dec 5, 2024</span>
+                  <span>•</span>
+                  <span>6 min read</span>
+                </div>
+                <h3 className="mb-2 text-lg font-bold group-hover:text-[#5B4CCC]">
+                  Building a Resume That Gets Noticed
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Learn how to create an ATS-friendly resume that stands out to recruiters and hiring managers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <button className="rounded-xl border-2 border-[#5B4CCC] px-6 py-3 font-semibold text-[#5B4CCC] transition-all hover:bg-[#5B4CCC] hover:text-white">
+              View All Articles
+            </button>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section ref={ctaRef} className="mt-32">
+          <div className="cta-content rounded-3xl bg-gradient-to-br from-[#5B4CCC] via-purple-600 to-pink-600 p-12 text-center text-white shadow-2xl">
+            <h2 className="mb-4 text-4xl font-bold">Ready to Unlock Your Dream Career?</h2>
+            <p className="mb-8 text-lg opacity-90">
+              Join 50,000+ students and professionals who are building their future with Ayur Grade
+            </p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <button className="w-full rounded-xl bg-white px-8 py-4 font-semibold text-[#5B4CCC] transition-all hover:bg-gray-100 sm:w-auto">
+                Get Started for Free
+              </button>
+              <button className="w-full rounded-xl border-2 border-white bg-transparent px-8 py-4 font-semibold text-white transition-all hover:bg-white hover:text-[#5B4CCC] sm:w-auto">
+                Explore Opportunities
+              </button>
+            </div>
+            <p className="mt-6 text-sm opacity-75">No credit card required • Free forever plan available</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
